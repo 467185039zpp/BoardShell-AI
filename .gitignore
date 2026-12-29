@@ -7,3 +7,6 @@
 !/shell.py
 !/examples/
 !/skills/
+!/qwen.py
+!/test_qwen.py
+!/README.md
