@@ -2,3 +2,8 @@
 !/.gitignore
 !/fit.py
 !/test_fit.py
+!/board.py
+!/test_board.py
+!/shell.py
+!/examples/
+!/skills/
