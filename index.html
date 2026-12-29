@@ -2,28 +2,23 @@
 <html lang="zh-CN">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>电路板改了，外壳怎么跟着改？｜BoardShell AI</title>
+<title>板子画好了，外壳的孔怎么办？｜BoardShell AI</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#081522;color:#eff7ff;font:16px/1.65 system-ui,'Microsoft YaHei',sans-serif}main{width:min(1100px,92%);margin:4vh auto}header,footer{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}header{color:#62e5c0;font-weight:700}a{color:#8adfcc;text-underline-offset:5px}h1{font-size:clamp(24px,4vw,46px);margin:3vh 0 5px;line-height:1.35}p,footer{color:#acc2d4;margin:0 0 1.4em}video{display:block;width:100%;aspect-ratio:16/9;max-height:72vh;background:#030a11;border-radius:14px;box-shadow:0 0 0 1px #274054}footer{margin-top:18px;font-size:14px}
+*{box-sizing:border-box}body{margin:0;background:#081522;color:#eff7ff;font:16px/1.65 system-ui,'Microsoft YaHei',sans-serif}main{width:min(1100px,92%);margin:4vh auto}header,footer{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}header{color:#62e5c0;font-weight:700}a{color:#8adfcc;text-underline-offset:5px}h1{font-size:clamp(24px,4vw,46px);margin:3vh 0 4px;line-height:1.35}p,footer{color:#acc2d4;margin:0 0 1.2em}video{display:block;width:100%;aspect-ratio:16/9;max-height:72vh;background:#030a11;border-radius:14px;box-shadow:0 0 0 1px #274054}ol{padding-left:1.3em;color:#cfe1f2}li{margin:.35em 0}footer{margin-top:18px;font-size:14px}
 </style>
 <main><header>BoardShell AI <a href="https://github.com/467185039zpp/BoardShell-AI">查看源码</a></header>
-<h1>电路板改了，外壳怎么跟着改？</h1><p>看一个充电口从错位到对齐。中文解说 · 同步字幕 · 1080p</p>
-<button style="background:#62e5c0;color:#081522;border:none;border-radius:9px;padding:11px 24px;font:bold 16px system-ui;margin-bottom:16px;cursor:pointer">播放中文演示</button>
-<video controls playsinline preload="none" onplaying="document.querySelector('button').textContent='暂停播放'" onpause="document.querySelector('button').textContent='继续播放'" onended="document.querySelector('button').textContent='重新播放'" poster="cover.jpg" src="demo.mp4" aria-label="BoardShell AI 外壳开孔演示"></video>
+<h1>板子画好了，外壳的孔怎么办？</h1><p>30 秒看懂：接口挪两毫米，孔怎么自己跟上。中文配音 · 同步字幕 · 1080p</p>
+<button style="background:#62e5c0;color:#081522;border:none;border-radius:9px;padding:11px 24px;font:bold 16px system-ui;margin-bottom:16px;cursor:pointer">▶ 播放（30 秒）</button>
+<video controls playsinline preload="metadata" src="demo.mp4" poster="cover.jpg" aria-label="BoardShell AI 外壳开孔演示"></video>
+<ol><li>板子画好了，外壳上的孔却对不上。</li><li>只差两毫米，插头就被外壳挡住。</li><li>把接口尺寸告诉 AI，它算出孔要开 10 × 4.3 毫米。</li><li>外壳自动生成，导出的模型能直接打印。</li><li>接口挪了位置，重新跑一次，孔也跟着挪。</li><li>先打印，再拿真实板子试装。</li></ol>
 <script>
-const video=document.querySelector('video'), button=document.querySelector('button');
-button.onclick=async()=>{
- if(!video.paused){video.pause();return}
- if(!video.src.startsWith('blob:')){
-  button.disabled=true;button.textContent='正在加载视频…';
-  try{
-   const response=await fetch('demo.mp4');
-   if(!response.ok)throw Error();
-   video.src=URL.createObjectURL(await response.blob());
-  }catch{button.textContent='加载失败，点击重试';return}
-  finally{button.disabled=false}
- }
- video.play().catch(()=>button.textContent='点击播放');
+const video=document.querySelector('video'),button=document.querySelector('button');
+button.onclick=()=>{
+ if(video.paused)video.play().catch(()=>button.textContent='▶ 播放（30 秒）');
+ else video.pause();
 };
+video.onplaying=()=>button.textContent='暂停';
+video.onpause=()=>button.textContent='继续播放';
+video.onended=()=>button.textContent='重新播放';
 </script>
-<footer><span>#嘉立创EDA AI生态热身赛 · 模型示意，尚未实物试装</span><a href="demo.mp4" download>下载视频</a></footer></main></html>
+<footer><span>#嘉立创EDA AI生态热身赛 · 本次为模型演示，尚未实物试装</span><a href="demo.mp4" download>下载视频</a></footer></main></html>
