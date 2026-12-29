@@ -33,13 +33,15 @@ python fit.py out/switch/switches.json
 |位置联动|修改 PCB 后重新运行，不是实时监听。test_board 将 J1 平移 100 mil，孔中心从 10.16 变为 12.70 mm。|
 |异常处理|test_fit 检查偏移、孔过小、缺值和无效数据。fit 返回非零时检查 issues，不得作为已通过。|
 |生成底壳|上述三个案例检查网格闭合和切除体积。仅支持单矩形板框、顶层零度、距最小 Y 边 200 mil 内的器件。底厚和壁厚 2 mm，总高 14 mm，板边单侧余量 0.5 mm。|
-|AI 辅助|已提供 skills/boardshell/SKILL.md 与千问参数提取入口。返回结构测试通过，尚未实测在线模型。|
+|AI 辅助|MiniMax-M4 在线实测下方示例，返回 J1=[6,9.2,3.5]、余量 0.4。Blender 4.5.9 生成一个 10 × 4.3 mm 通孔，网格闭合，fit 检查 1 项、问题 0 项。Agent 指引见 skills/boardshell/SKILL.md。|
 |实物装配|未验证。样例值非实测，不含安装柱、行程和插头包络；呼吸灯原理图仍有 ATTRMATCHCODE 告警。|
 
-## 可选千问调用
+## 在线模型参数提取
 
-在本机环境中安全设置阿里云百炼北京地域 DASHSCOPE_API_KEY，不要提交密钥。以下命令只向 qwen-plus 发送参数描述，可能计费。核对输出后用生成的配置替换上面的第二个输入文件。faces 按位号映射到 [中心距壳底高度,宽,高]，margin_mm 为单边余量，均为毫米。
+默认使用 MiniMax-M4（中国区），在环境中设置 MINIMAX_API_KEY，不要提交密钥。可选 `--provider qwen` 使用阿里云百炼北京地域 DASHSCOPE_API_KEY（千问尚未在线验证）。只发送参数描述，可能计费。核对输出后用生成的配置替换上面的第二个输入文件。faces 按位号映射到 [中心距壳底高度,宽,高]，margin_mm 为单边余量，均为毫米。
 
 ```sh
 python qwen.py "J1 中心距壳底6毫米，宽9.2毫米，高3.5毫米，单边余量0.4毫米" proposed.json
+blender -b --factory-startup -t 2 --python-exit-code 1 -P shell.py -- examples/lamp.epcb2 proposed.json out/ai
+python fit.py out/ai/minimax.json
 ```
