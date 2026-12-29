@@ -8,6 +8,22 @@
 </style>
 <main><header>BoardShell AI <a href="https://github.com/467185039zpp/BoardShell-AI">查看源码</a></header>
 <h1>电路板改了，外壳怎么跟着改？</h1><p>看一个充电口从错位到对齐。中文解说 · 同步字幕 · 1080p</p>
-<button style="background:#62e5c0;color:#081522;border:none;border-radius:9px;padding:11px 24px;font:bold 16px system-ui;margin-bottom:16px;cursor:pointer" onclick="const v=document.querySelector('video'); if(v.paused){v.play().catch(()=>this.textContent='重新播放')}else v.pause()">播放中文演示</button>
+<button style="background:#62e5c0;color:#081522;border:none;border-radius:9px;padding:11px 24px;font:bold 16px system-ui;margin-bottom:16px;cursor:pointer">播放中文演示</button>
 <video controls playsinline preload="none" onplaying="document.querySelector('button').textContent='暂停播放'" onpause="document.querySelector('button').textContent='继续播放'" onended="document.querySelector('button').textContent='重新播放'" poster="cover.jpg" src="demo.mp4" aria-label="BoardShell AI 外壳开孔演示"></video>
+<script>
+const video=document.querySelector('video'), button=document.querySelector('button');
+button.onclick=async()=>{
+ if(!video.paused){video.pause();return}
+ if(!video.src.startsWith('blob:')){
+  button.disabled=true;button.textContent='正在加载视频…';
+  try{
+   const response=await fetch('demo.mp4');
+   if(!response.ok)throw Error();
+   video.src=URL.createObjectURL(await response.blob());
+  }catch{button.textContent='加载失败，点击重试';return}
+  finally{button.disabled=false}
+ }
+ video.play().catch(()=>button.textContent='点击播放');
+};
+</script>
 <footer><span>#嘉立创EDA AI生态热身赛 · 模型示意，尚未实物试装</span><a href="demo.mp4" download>下载视频</a></footer></main></html>
